@@ -374,6 +374,42 @@ settings:
       -
         label: Plain
         value: mp-sb-companion-plain
+  -
+    id: mp-diaries
+    title: Character diaries
+    description: Diary pages, character overviews and session notes
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: mp-diary-page
+    title: Diary pages
+    description: Pages with cssclasses diary
+    type: class-select
+    allowEmpty: false
+    default: mp-diary-ink
+    options:
+      -
+        label: Ink notebook (follows light and dark)
+        value: mp-diary-ink
+      -
+        label: Parchment (always light)
+        value: mp-diary-parchment
+      -
+        label: Plain (theme page)
+        value: mp-diary-plain
+  -
+    id: mp-diary-serif-titles
+    title: Serif diary titles
+    description: Write diary titles in the serif font instead of handwriting
+    type: class-toggle
+  -
+    id: mp-session-color
+    title: Session colour
+    description: Session headers, the sessions hub and recap callouts
+    type: variable-color
+    format: hex
+    default: '#5fc4b8'
 */
 
 /* ---------- Fonts ------------------------------------------------------- */
@@ -1887,6 +1923,525 @@ body.mp-drop-cap .markdown-rendered .el-h1 + .el-p > p::first-letter {
   box-shadow: 0 10px 26px color-mix(in srgb, var(--mp-card-color) 22%, transparent), inset 0 1px 0 var(--mp-glass-shine);
 }
 .hub .el-h2 + .el-ul > ul > li:hover > a.internal-link::after { opacity: 0.16; }
+
+/* ---------- Character diaries --------------------------------------------
+   For a player's vault: characters, their diaries and session notes.
+   Page classes (cssclasses):
+     diary        an in-character entry on a notebook page
+     character    a character's overview: portrait medallion, fact table,
+                  link tiles under each ### heading (character-dashboard works too)
+     session      a session note with a header panel
+     sessions, characters, diary-index   section colours for hub pages
+   Callouts: [!party] roster cards with portraits, [!entry] a diary excerpt
+   on paper, [!margin] a note in the margin, [!lesson] a pinned note to self,
+   [!recap] the "previously on" of a session. */
+body {
+  --mp-hand: "Ink Free", "Segoe Print", "Bradley Hand", "Noteworthy", "Comic Sans MS", cursive;
+  --mp-diary-line: 1.9em;
+  --mp-session-color: #5fc4b8;
+}
+
+/* the page: ink notebook in dark mode, cream paper in light mode,
+   parchment when the setting asks for it */
+.diary {
+  --mp-diary-bg: #141925;
+  --mp-diary-ink: #dde2ea;
+  --mp-diary-head: #eef2f8;
+  --mp-diary-pen: #8fb6e0;
+  --mp-diary-red: rgba(224, 122, 134, 0.42);
+  --mp-diary-rule: rgba(143, 182, 224, 0.075);
+  --mp-diary-grain: url("data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27220%27 height=%27220%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0%27/%3E%3C/filter%3E%3Crect width=%27220%27 height=%27220%27 filter=%27url%28%23n%29%27/%3E%3C/svg%3E");
+  --mp-diary-photo: #ece6d8;
+}
+.theme-light .diary {
+  --mp-diary-bg: #fbf7ec;
+  --mp-diary-ink: #2b2a31;
+  --mp-diary-head: #1e2740;
+  --mp-diary-pen: #2f5ea8;
+  --mp-diary-red: rgba(192, 66, 63, 0.38);
+  --mp-diary-rule: rgba(47, 94, 168, 0.13);
+  --mp-diary-grain: url("data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27220%27 height=%27220%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 .10 0%27/%3E%3C/filter%3E%3Crect width=%27220%27 height=%27220%27 filter=%27url%28%23n%29%27/%3E%3C/svg%3E");
+  --mp-diary-photo: #fffdf7;
+}
+body.mp-diary-parchment .diary {
+  --mp-diary-bg: #f2e6c8;
+  --mp-diary-ink: #3a2e1d;
+  --mp-diary-head: #4a2913;
+  --mp-diary-pen: #2c4f8c;
+  --mp-diary-red: rgba(168, 53, 44, 0.36);
+  --mp-diary-rule: rgba(110, 80, 40, 0.14);
+  --mp-diary-grain: url("data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27220%27 height=%27220%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 .10 0%27/%3E%3C/filter%3E%3Crect width=%27220%27 height=%27220%27 filter=%27url%28%23n%29%27/%3E%3C/svg%3E");
+  --mp-diary-photo: #fbf6e8;
+}
+body:not(.mp-diary-plain) .markdown-preview-view.diary .markdown-preview-sizer,
+body:not(.mp-diary-plain) .markdown-source-view.diary .cm-sizer {
+  --text-normal: var(--mp-diary-ink);
+  --text-muted: color-mix(in srgb, var(--mp-diary-ink) 62%, var(--mp-diary-bg));
+  --text-faint: color-mix(in srgb, var(--mp-diary-ink) 42%, var(--mp-diary-bg));
+  --link-color: var(--mp-diary-pen);
+  --link-color-hover: var(--mp-diary-pen);
+  --link-unresolved-color: var(--mp-diary-red);
+  --mp-accent: var(--mp-diary-pen);
+  --mp-silver-hi: var(--mp-diary-head);
+  --mp-silver-lo: color-mix(in srgb, var(--mp-diary-head) 55%, var(--mp-diary-bg));
+  --mp-glass: color-mix(in srgb, var(--mp-diary-ink) 5%, transparent);
+  --background-primary: var(--mp-diary-bg);
+  --table-border-color: color-mix(in srgb, var(--mp-diary-ink) 18%, transparent);
+  --p-spacing: var(--mp-diary-line);
+  position: relative;
+  margin-top: 18px;
+  margin-bottom: 40px;
+  padding: 40px 44px 48px 82px !important;
+  color: var(--mp-diary-ink);
+  font-family: var(--mp-serif);
+  line-height: var(--mp-diary-line);
+  background:
+    linear-gradient(90deg, transparent 58px, var(--mp-diary-red) 58px 59px, transparent 59px 62px, var(--mp-diary-red) 62px 63px, transparent 63px) 0 0 / 100% 100% no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 calc(var(--mp-diary-line) - 1px), var(--mp-diary-rule) calc(var(--mp-diary-line) - 1px) var(--mp-diary-line)),
+    var(--mp-diary-grain),
+    var(--mp-diary-bg);
+  border: 1px solid color-mix(in srgb, var(--mp-diary-ink) 14%, transparent);
+  border-radius: 6px 16px 16px 6px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38), inset 18px 0 22px -18px rgba(0, 0, 0, 0.5);
+}
+/* title in handwriting with an ink swash under it */
+body:not(.mp-diary-plain) :is(.markdown-preview-view, .markdown-source-view).diary :is(h1, .inline-title, .cm-header-1),
+body:not(.mp-diary-plain) .markdown-source-view.diary .cm-line.HyperMD-header-1 {
+  font-family: var(--mp-hand);
+  font-weight: 400;
+  font-size: 2.1em;
+  line-height: 1.3;
+  letter-spacing: 0;
+  background: none;
+  -webkit-text-fill-color: var(--mp-diary-head);
+  color: var(--mp-diary-head);
+  text-shadow: none;
+}
+body:not(.mp-diary-plain) :is(.markdown-preview-view, .markdown-source-view).diary :is(h1, .cm-line.HyperMD-header-1) { padding-bottom: 0.45em; }
+body:not(.mp-diary-plain) :is(.markdown-preview-view, .markdown-source-view).diary :is(h1, .cm-line.HyperMD-header-1)::after {
+  right: auto;
+  width: min(240px, 70%);
+  height: 12px;
+  background: var(--mp-diary-pen);
+  -webkit-mask: url("data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 240 16%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3 9C40 2 92 13 140 6s72-2 95 3%27/%3E%3Cpath d=%27M150 11c20-3 44-2 70 1%27/%3E%3C/svg%3E") left center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 240 16%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3 9C40 2 92 13 140 6s72-2 95 3%27/%3E%3Cpath d=%27M150 11c20-3 44-2 70 1%27/%3E%3C/svg%3E") left center / 100% 100% no-repeat;
+  opacity: 0.7;
+}
+body:not(.mp-diary-plain) :is(.markdown-preview-view, .markdown-source-view).diary :is(h2, h3, .cm-header-2, .cm-header-3) {
+  font-family: var(--mp-hand);
+  font-weight: 400;
+  letter-spacing: 0;
+  background: none;
+  -webkit-text-fill-color: var(--mp-diary-pen);
+  color: var(--mp-diary-pen);
+}
+body:not(.mp-diary-plain) :is(.markdown-preview-view, .markdown-source-view).diary :is(h2, .cm-line.HyperMD-header-2)::after {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--mp-diary-pen) 55%, transparent), transparent) bottom / 100% 1px no-repeat;
+  height: 1px;
+  right: 40%;
+}
+/* the line under the title (a date, a place, "Personal record.") */
+body:not(.mp-diary-plain) .markdown-preview-view.diary .el-h1 + .el-p > p {
+  font-family: var(--mp-hand);
+  font-size: 1.05em;
+  color: var(--text-muted);
+}
+/* bold words: a highlighter stroke */
+body:not(.mp-diary-plain) :is(.markdown-preview-view, .markdown-source-view).diary :is(strong, .cm-strong) {
+  color: var(--mp-diary-head);
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--mp-diary-pen) 24%, transparent) 58% 90%, transparent 90%);
+  padding: 0 0.08em;
+}
+/* blockquotes: lines written by hand in the margin ink */
+body:not(.mp-diary-plain) .markdown-preview-view.diary blockquote {
+  margin: var(--mp-diary-line) 0;
+  padding: 0.05em 0 0.05em 1.1em;
+  border-radius: 0;
+  background: none;
+  box-shadow: inset 2px 0 0 color-mix(in srgb, var(--mp-diary-pen) 55%, transparent);
+  font-family: var(--mp-hand);
+  font-style: normal;
+  font-size: 1.12em;
+  color: var(--mp-diary-pen);
+  transform: rotate(-0.4deg);
+}
+body:not(.mp-diary-plain) .markdown-preview-view.diary blockquote :is(strong, em) { color: var(--mp-diary-pen); }
+body:not(.mp-diary-plain) .markdown-preview-view.diary blockquote::before,
+body:not(.mp-diary-plain) .markdown-preview-view.diary blockquote::after { display: none; }
+body:not(.mp-diary-plain) .markdown-source-view.diary .cm-content > .cm-line.HyperMD-quote {
+  background: none;
+  box-shadow: inset 2px 0 0 color-mix(in srgb, var(--mp-diary-pen) 55%, transparent);
+  font-family: var(--mp-hand);
+  font-style: normal;
+  color: var(--mp-diary-pen);
+}
+/* separators: a pen flourish */
+body:not(.mp-diary-plain) :is(.markdown-preview-view, .markdown-source-view).diary hr {
+  height: var(--mp-diary-line);
+  margin: var(--mp-diary-line) 0;
+  background: none;
+}
+body:not(.mp-diary-plain) :is(.markdown-preview-view, .markdown-source-view).diary hr::before {
+  top: 50%;
+  width: 180px;
+  height: 20px;
+  transform: translate(-50%, -50%);
+  border: none;
+  box-shadow: none;
+  background: var(--mp-diary-pen);
+  -webkit-mask: url("data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 180 20%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M6 10C30 3 52 17 78 10%27/%3E%3Cpath d=%27M82 10c4-6 12-6 16 0c-4 6-12 6-16 0z%27/%3E%3Cpath d=%27M102 10c26-7 48 7 72 0%27/%3E%3Ccircle cx=%2790%27 cy=%2710%27 r=%271.2%27/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 180 20%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M6 10C30 3 52 17 78 10%27/%3E%3Cpath d=%27M82 10c4-6 12-6 16 0c-4 6-12 6-16 0z%27/%3E%3Cpath d=%27M102 10c26-7 48 7 72 0%27/%3E%3Ccircle cx=%2790%27 cy=%2710%27 r=%271.2%27/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.7;
+}
+body:not(.mp-diary-plain) :is(.markdown-preview-view, .markdown-source-view).diary hr::after { display: none; }
+/* pictures: pasted-in photos */
+body:not(.mp-diary-plain) .markdown-preview-view.diary .image-embed img {
+  padding: 8px 8px 28px;
+  border-radius: 2px;
+  background: var(--mp-diary-photo);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  transform: rotate(-1.2deg);
+}
+body:not(.mp-diary-plain) :is(.markdown-preview-view, .markdown-source-view).diary :is(table, .callout) { --background-primary: color-mix(in srgb, var(--mp-diary-ink) 6%, var(--mp-diary-bg)); }
+/* setting: serif titles instead of handwriting */
+body.mp-diary-serif-titles:not(.mp-diary-plain) :is(.markdown-preview-view, .markdown-source-view).diary :is(h1, h2, h3, .inline-title, .cm-header-1, .cm-header-2, .cm-header-3) {
+  font-family: var(--mp-serif);
+  font-style: italic;
+}
+
+/* ---------- Character overview (cssclasses: character) -------------------- */
+/* the first picture under the title becomes a mirror medallion */
+.markdown-preview-view:is(.character, .character-dashboard) .el-h1 + .el-p:has(> p > .image-embed:only-child) { text-align: center; }
+.markdown-preview-view:is(.character, .character-dashboard) .el-h1 + .el-p > p > .image-embed:only-child img {
+  width: 230px;
+  height: 290px;
+  margin: 6px auto 10px;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 50% / 46%;
+  border: 2px solid color-mix(in srgb, var(--mp-accent) 70%, var(--mp-silver-hi));
+  box-shadow:
+    0 0 0 6px var(--mp-glass),
+    0 0 0 7px color-mix(in srgb, var(--mp-accent) 40%, transparent),
+    0 0 46px color-mix(in srgb, var(--mp-accent) 32%, transparent),
+    0 18px 40px rgba(0, 0, 0, 0.45);
+}
+/* two-column tables become a fact card; an empty header row is hidden */
+:is(.markdown-preview-view, .markdown-source-view):is(.character, .character-dashboard) table:has(tr > :nth-child(2):last-child) { width: 100%; }
+:is(.markdown-preview-view, .markdown-source-view):is(.character, .character-dashboard) table:has(tr > :nth-child(2):last-child) thead:not(:has(th:not(:empty))) { display: none; }
+:is(.markdown-preview-view, .markdown-source-view):is(.character, .character-dashboard) table:has(tr > :nth-child(2):last-child) tbody td:first-child {
+  width: 32%;
+  font-family: var(--font-interface);
+  font-size: 0.8em;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--mp-accent) 70%, var(--text-muted));
+  background: color-mix(in srgb, var(--mp-accent) 7%, transparent);
+}
+:is(.markdown-preview-view, .markdown-source-view):is(.character, .character-dashboard) table:has(tr > :nth-child(2):last-child) tbody td:first-child strong { font-weight: 600; color: inherit; }
+/* lists under a ### heading become link tiles */
+.markdown-preview-view:is(.character, .character-dashboard) .el-h3 + .el-ul > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 8px;
+  margin: 0.6em 0 1.2em;
+  margin-inline-start: 0;
+  padding: 0;
+  list-style: none;
+}
+.markdown-preview-view:is(.character, .character-dashboard) .el-h3 + .el-ul > ul > li {
+  position: relative;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-m);
+  border: 1px solid color-mix(in srgb, var(--mp-accent) 28%, transparent);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--mp-accent) 70%, transparent), transparent 70%) top left / 100% 1px no-repeat,
+    linear-gradient(160deg, color-mix(in srgb, var(--mp-accent) 8%, var(--mp-glass)), var(--mp-glass));
+  box-shadow: var(--shadow-s), inset 0 1px 0 var(--mp-glass-shine);
+  transition: transform 140ms ease, border-color 140ms ease;
+}
+.markdown-preview-view:is(.character, .character-dashboard) .el-h3 + .el-ul > ul > li .list-bullet,
+.markdown-preview-view:is(.character, .character-dashboard) .el-h3 + .el-ul > ul > li::marker { display: none; content: ""; }
+.markdown-preview-view:is(.character, .character-dashboard) .el-h3 + .el-ul > ul > li > a.internal-link {
+  font-weight: 600;
+  text-decoration: none;
+  color: color-mix(in srgb, var(--mp-accent) 45%, var(--text-normal));
+}
+.markdown-preview-view:is(.character, .character-dashboard) .el-h3 + .el-ul > ul > li > a.internal-link::before { content: ""; position: absolute; inset: 0; }
+.markdown-preview-view:is(.character, .character-dashboard) .el-h3 + .el-ul > ul > li small { display: block; font-size: 0.78em; color: var(--text-muted); }
+.markdown-preview-view:is(.character, .character-dashboard) .el-h3 + .el-ul > ul > li:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--mp-accent) 70%, transparent); }
+
+/* ---------- Section colours for a player's hub pages ---------------------- */
+.sessions { --mp-section-color: var(--mp-session-color); --mp-section-icon: url("data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4%27/%3E%3Cpath d=%27M2 6h4%27/%3E%3Cpath d=%27M2 10h4%27/%3E%3Cpath d=%27M2 14h4%27/%3E%3Cpath d=%27M2 18h4%27/%3E%3Cpath d=%27M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z%27/%3E%3C/svg%3E"); }
+.diary-index { --mp-section-color: #c9a46a; --mp-section-icon: url("data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z%27/%3E%3Cpath d=%27M16 8 2 22%27/%3E%3Cpath d=%27M17.5 15H9%27/%3E%3C/svg%3E"); }
+.characters { --mp-section-color: #d07a9a; --mp-section-icon: url("data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2%27/%3E%3Ccircle cx=%279%27 cy=%277%27 r=%274%27/%3E%3Cpath d=%27M22 21v-2a4 4 0 0 0-3-3.87%27/%3E%3Cpath d=%27M16 3.13a4 4 0 0 1 0 7.75%27/%3E%3C/svg%3E"); }
+.hub:is(.sessions, .diary-index, .characters) .el-h2 + .el-ul > ul > li { --mp-card-color: var(--mp-sec); --mp-card-icon: var(--mp-sec-icon); }
+
+/* ---------- Session notes (cssclasses: session): header panel ------------- */
+.session { --mp-sec: var(--mp-session-color); --mp-sec-icon: url("data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4%27/%3E%3Cpath d=%27M2 6h4%27/%3E%3Cpath d=%27M2 10h4%27/%3E%3Cpath d=%27M2 14h4%27/%3E%3Cpath d=%27M2 18h4%27/%3E%3Cpath d=%27M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z%27/%3E%3C/svg%3E"); }
+.markdown-preview-view.session .el-h1 > h1,
+.markdown-source-view.session .cm-line.HyperMD-header-1 {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 14px;
+  padding: 26px 24px 22px 80px;
+  font-size: 1.9em;
+  border-radius: var(--radius-l);
+  border: 1px solid color-mix(in srgb, var(--mp-sec) 40%, transparent);
+  background:
+    linear-gradient(90deg, var(--mp-sec), transparent 70%) top left / 100% 2px no-repeat,
+    radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--mp-sec) 28%, transparent), transparent 60%),
+    linear-gradient(115deg, transparent 0 62%, var(--mp-glass-shine) 67%, transparent 74%),
+    linear-gradient(160deg, color-mix(in srgb, var(--mp-sec) 12%, var(--mp-glass)), var(--mp-glass));
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: var(--mp-silver-hi);
+  color: var(--mp-silver-hi);
+  box-shadow: var(--shadow-l), inset 0 1px 0 var(--mp-glass-shine);
+  text-shadow: 0 0 22px color-mix(in srgb, var(--mp-sec) 45%, transparent);
+}
+.markdown-source-view.session .cm-line.HyperMD-header-1 .cm-header-1 { background: none; -webkit-text-fill-color: var(--mp-silver-hi); }
+.markdown-preview-view.session .el-h1 > h1::before,
+.markdown-source-view.session .cm-line.HyperMD-header-1::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  transform: translateY(-50%);
+  background: var(--mp-sec);
+  -webkit-mask: var(--mp-sec-icon) center / contain no-repeat;
+  mask: var(--mp-sec-icon) center / contain no-repeat;
+  filter: drop-shadow(0 0 8px var(--mp-sec));
+}
+.markdown-preview-view.session .el-h1 > h1::after,
+.markdown-source-view.session .cm-line.HyperMD-header-1::after {
+  left: auto;
+  top: auto;
+  right: -12px;
+  bottom: -24px;
+  width: 130px;
+  height: 130px;
+  background: var(--mp-sec);
+  opacity: 0.1;
+  transform: rotate(-12deg);
+  -webkit-mask: var(--mp-sec-icon) center / contain no-repeat;
+  mask: var(--mp-sec-icon) center / contain no-repeat;
+}
+.markdown-preview-view.session .el-h2 > h2 { color: color-mix(in srgb, var(--mp-sec) 40%, var(--text-normal)); }
+
+/* ---------- Diary callouts ------------------------------------------------ */
+.callout:is([data-callout="party"], [data-callout="characters"]) { --mp-c: var(--mp-accent); --callout-icon: lucide-users; }
+.callout:is([data-callout="entry"], [data-callout="diary"]) { --mp-c: #c9a46a; --callout-icon: lucide-feather; }
+.callout:is([data-callout="margin"], [data-callout="aside"]) { --mp-c: #e07a86; --callout-icon: lucide-pen-line; }
+.callout:is([data-callout="lesson"], [data-callout="note-to-self"]) { --mp-c: #e3a03c; --callout-icon: lucide-pin; }
+.callout:is([data-callout="recap"], [data-callout="previously"]) { --mp-c: var(--mp-session-color); --callout-icon: lucide-rewind; }
+
+/* party: one card per character, portrait first:
+   - ![[portrait.png]] [[Name]] <small>Species · Class · Level</small> */
+body:not(.mp-callout-minimal) .callout:is([data-callout="party"], [data-callout="characters"]) .callout-content > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+  margin: 6px 0 4px;
+  margin-inline-start: 0;
+  padding: 0;
+  list-style: none;
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="party"], [data-callout="characters"]) .callout-content > ul > li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 14px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-m);
+  border: 1px solid color-mix(in srgb, var(--mp-c) 28%, transparent);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--mp-c) 9%, var(--mp-glass)), var(--mp-glass));
+  box-shadow: inset 0 1px 0 var(--mp-glass-shine);
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="party"], [data-callout="characters"]) .callout-content > ul > li > :is(.list-bullet, .list-collapse-indicator) { display: none; }
+body:not(.mp-callout-minimal) .callout:is([data-callout="party"], [data-callout="characters"]) .callout-content > ul > li > .image-embed {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  width: 68px;
+  height: 68px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mp-c) 65%, transparent), 0 0 18px color-mix(in srgb, var(--mp-c) 35%, transparent);
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="party"], [data-callout="characters"]) .callout-content > ul > li > .image-embed img {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 0;
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="party"], [data-callout="characters"]) .callout-content > ul > li > a.internal-link {
+  grid-column: 2;
+  align-self: end;
+  font-family: var(--h3-font);
+  font-size: 1.12em;
+  font-weight: 600;
+  text-decoration: none;
+  color: color-mix(in srgb, var(--mp-c) 45%, var(--text-normal));
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="party"], [data-callout="characters"]) .callout-content > ul > li > small {
+  grid-column: 2;
+  align-self: start;
+  font-size: 0.82em;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* entry: a page torn from the diary, taped in */
+body:not(.mp-callout-minimal) .callout:is([data-callout="entry"], [data-callout="diary"]) {
+  overflow: visible;
+  margin: 1.8em 0;
+  transform: rotate(-0.5deg);
+  border: 1px solid #c4ae82;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 calc(1.75em - 1px), rgba(47, 94, 168, 0.12) calc(1.75em - 1px) 1.75em),
+    url("data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27220%27 height=%27220%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 .10 0%27/%3E%3C/filter%3E%3Crect width=%27220%27 height=%27220%27 filter=%27url%28%23n%29%27/%3E%3C/svg%3E"),
+    #f6efdc;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="entry"], [data-callout="diary"])::before {
+  content: "";
+  inset: auto;
+  top: -11px;
+  left: 50%;
+  width: 116px;
+  height: 24px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0 6px, transparent 6px 12px), rgba(232, 222, 186, 0.72);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  opacity: 1;
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="entry"], [data-callout="diary"]) .callout-title {
+  padding-top: 14px;
+  font-family: var(--mp-hand);
+  font-weight: 400;
+  font-size: 1.15em;
+  color: #4a3518;
+  background: none;
+  border-bottom: 1px dashed rgba(120, 90, 40, 0.35);
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="entry"], [data-callout="diary"]) .callout-icon { color: #6a4a20; background: rgba(255, 255, 255, 0.45); border-color: rgba(120, 90, 40, 0.4); box-shadow: none; }
+body:not(.mp-callout-minimal) .callout:is([data-callout="entry"], [data-callout="diary"]) .callout-icon .svg-icon { color: #6a4a20; }
+body:not(.mp-callout-minimal) .callout:is([data-callout="entry"], [data-callout="diary"]) .callout-content {
+  padding: 10px 26px 18px;
+  font-family: var(--mp-serif);
+  font-style: italic;
+  font-size: 1.04em;
+  line-height: 1.75em;
+  color: #3a2e1d;
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="entry"], [data-callout="diary"]) .callout-content :is(strong, em) { color: #3a2e1d; }
+body:not(.mp-callout-minimal) .callout:is([data-callout="entry"], [data-callout="diary"]) .callout-content a { color: #2c4f8c; }
+
+/* margin: a handwritten note at the side of the page */
+body:not(.mp-callout-minimal) .callout:is([data-callout="margin"], [data-callout="aside"]) {
+  max-width: 68%;
+  margin: 1em 0 1em auto;
+  overflow: visible;
+  border: none;
+  background: none;
+  box-shadow: none;
+  transform: rotate(-1.2deg);
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="margin"], [data-callout="aside"])::before { display: none; }
+body:not(.mp-callout-minimal) .callout:is([data-callout="margin"], [data-callout="aside"]) .callout-title {
+  gap: 6px;
+  padding: 0 0 2px 14px;
+  font-family: var(--mp-hand);
+  font-weight: 400;
+  color: var(--mp-c);
+  background: none;
+  border: none;
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="margin"], [data-callout="aside"]) .callout-icon { width: auto; height: auto; background: none; border: none; box-shadow: none; }
+body:not(.mp-callout-minimal) .callout:is([data-callout="margin"], [data-callout="aside"]) .callout-content {
+  padding: 0 0 0 14px;
+  border-left: 2px solid color-mix(in srgb, var(--mp-c) 55%, transparent);
+  font-family: var(--mp-hand);
+  font-size: 1.05em;
+  color: color-mix(in srgb, var(--mp-c) 55%, var(--text-normal));
+}
+
+/* lesson: a note to self, pinned up */
+body:not(.mp-callout-minimal) .callout:is([data-callout="lesson"], [data-callout="note-to-self"]) {
+  overflow: visible;
+  margin-top: 1.8em;
+  border: 1.5px dashed color-mix(in srgb, var(--mp-c) 55%, transparent);
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 9px, color-mix(in srgb, var(--mp-c) 5%, transparent) 9px 10px),
+    color-mix(in srgb, var(--mp-c) 7%, var(--mp-glass));
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="lesson"], [data-callout="note-to-self"])::before { display: none; }
+body:not(.mp-callout-minimal) .callout:is([data-callout="lesson"], [data-callout="note-to-self"])::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 17px;
+  height: 17px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7), transparent 42%), var(--mp-c);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="lesson"], [data-callout="note-to-self"]) .callout-title {
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  background: none;
+  border-bottom: none;
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="lesson"], [data-callout="note-to-self"]) .callout-content {
+  padding: 0 22px 14px;
+  font-family: var(--mp-hand);
+  font-size: 1.12em;
+  color: color-mix(in srgb, var(--mp-c) 30%, var(--text-normal));
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="lesson"], [data-callout="note-to-self"]) .callout-content strong {
+  text-decoration: underline wavy color-mix(in srgb, var(--mp-c) 70%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+/* recap: "previously on" */
+body:not(.mp-callout-minimal) .callout:is([data-callout="recap"], [data-callout="previously"]) .callout-title {
+  font-size: 0.8em;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: none;
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="recap"], [data-callout="previously"]) .callout-content {
+  position: relative;
+  padding: 8px 26px 16px 56px;
+  font-family: var(--mp-serif);
+  font-size: 1.08em;
+  line-height: 1.65;
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="recap"], [data-callout="previously"]) .callout-content::before {
+  content: "\201C";
+  position: absolute;
+  left: 16px;
+  top: -4px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 3.4em;
+  font-weight: 700;
+  line-height: 1;
+  color: color-mix(in srgb, var(--mp-c) 75%, transparent);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--mp-c) 45%, transparent);
+}
+/* end character diaries */
 
 /* ---------- Bases & embeds --------------------------------------------- */
 .markdown-rendered .internal-embed .bases-view,
