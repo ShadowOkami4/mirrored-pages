@@ -13,11 +13,347 @@ name: Mirrored Pages
 id: mirrored-pages
 settings:
   -
-    id: mp-colours
-    title: Colours
+    id: mp-styles
+    title: Styles
+    description: How callouts, quotes and headings look
     type: heading
     level: 2
     collapsed: false
+  -
+    id: mp-callout-style
+    title: Callout style
+    description: High is framed glass with corner brackets and a glint; Minimal is a plain tinted box with a coloured edge
+    type: class-select
+    allowEmpty: false
+    default: mp-callout-high
+    options:
+      -
+        label: High
+        value: mp-callout-high
+      -
+        label: Medium
+        value: mp-callout-medium
+      -
+        label: Minimal
+        value: mp-callout-minimal
+  -
+    id: mp-quote-style
+    title: Blockquote style
+    description: High is a glass pane with a large quotation mark; Minimal is a simple line on the left
+    type: class-select
+    allowEmpty: false
+    default: mp-quote-high
+    options:
+      -
+        label: High
+        value: mp-quote-high
+      -
+        label: Medium
+        value: mp-quote-medium
+      -
+        label: Minimal
+        value: mp-quote-minimal
+  -
+    id: mp-drop-cap
+    title: Drop cap
+    description: A large first letter on the paragraph right after a note's title
+    type: class-toggle
+    default: false
+  -
+    id: mp-no-heading-ornaments
+    title: Turn off heading ornaments
+    description: No diamond before level-3 headings
+    type: class-toggle
+    default: false
+  -
+    id: mp-effects
+    title: Effects
+    description: Sheen, glass, night sky and mirror cracks
+    type: heading
+    level: 2
+    collapsed: false
+  -
+    id: mp-no-sheen
+    title: Turn off heading sheen
+    description: Plain heading colour instead of the silver gradient
+    type: class-toggle
+    default: false
+  -
+    id: mp-no-reflection
+    title: Turn off reflected rule
+    description: No mirrored line under the first two heading levels
+    type: class-toggle
+    default: false
+  -
+    id: mp-glass-blur
+    title: Glass blur
+    description: Blur behind callouts, menus and cards (0 turns glass off)
+    type: variable-number-slider
+    default: 10
+    min: 0
+    max: 24
+    step: 1
+    format: px
+  -
+    id: mp-no-starfield
+    title: Turn off night sky
+    description: Plain background in the graph view
+    type: class-toggle
+    default: false
+  -
+    id: mp-no-emblem
+    title: Turn off page emblem
+    description: No small mirror-shard emblem in the bottom-right corner of notes
+    type: class-toggle
+    default: false
+  -
+    id: mp-no-cracks
+    title: Turn off mirror cracks
+    description: No cracked-glass lines over the graph view
+    type: class-toggle
+    default: false
+  -
+    id: mp-sb-designs
+    title: Statblocks
+    description: Atlas VTT statblocks: a design for each kind, texture and broken edges
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: mp-sb-npc
+    title: NPCs
+    description: NPC and Important NPC statblocks
+    type: class-select
+    allowEmpty: false
+    default: mp-sb-npc-mirror
+    options:
+      -
+        label: Mirror (theme)
+        value: mp-sb-npc-mirror
+      -
+        label: Beyond (2024 rules)
+        value: mp-sb-npc-beyond
+      -
+        label: Classic tome (2014)
+        value: mp-sb-npc-classic
+      -
+        label: Paper journal
+        value: mp-sb-npc-paper
+      -
+        label: VTT sheet
+        value: mp-sb-npc-vtt
+      -
+        label: VTT sheet, dark
+        value: mp-sb-npc-vttdark
+      -
+        label: Arcane grimoire
+        value: mp-sb-npc-grimoire
+      -
+        label: Plain
+        value: mp-sb-npc-plain
+  -
+    id: mp-sb-monster
+    title: Monsters
+    description: Creature statblocks from the bestiary
+    type: class-select
+    allowEmpty: false
+    default: mp-sb-monster-mirror
+    options:
+      -
+        label: Mirror (theme)
+        value: mp-sb-monster-mirror
+      -
+        label: Beyond (2024 rules)
+        value: mp-sb-monster-beyond
+      -
+        label: Classic tome (2014)
+        value: mp-sb-monster-classic
+      -
+        label: Paper journal
+        value: mp-sb-monster-paper
+      -
+        label: VTT sheet
+        value: mp-sb-monster-vtt
+      -
+        label: VTT sheet, dark
+        value: mp-sb-monster-vttdark
+      -
+        label: Arcane grimoire
+        value: mp-sb-monster-grimoire
+      -
+        label: Plain
+        value: mp-sb-monster-plain
+  -
+    id: mp-sb-boss
+    title: Bosses
+    description: Boss and Dormant Boss statblocks
+    type: class-select
+    allowEmpty: false
+    default: mp-sb-boss-mirror
+    options:
+      -
+        label: Mirror (theme)
+        value: mp-sb-boss-mirror
+      -
+        label: Beyond (2024 rules)
+        value: mp-sb-boss-beyond
+      -
+        label: Classic tome (2014)
+        value: mp-sb-boss-classic
+      -
+        label: Paper journal
+        value: mp-sb-boss-paper
+      -
+        label: VTT sheet
+        value: mp-sb-boss-vtt
+      -
+        label: VTT sheet, dark
+        value: mp-sb-boss-vttdark
+      -
+        label: Arcane grimoire
+        value: mp-sb-boss-grimoire
+      -
+        label: Plain
+        value: mp-sb-boss-plain
+  -
+    id: mp-sb-character
+    title: Characters
+    description: Player character sheets
+    type: class-select
+    allowEmpty: false
+    default: mp-sb-character-mirror
+    options:
+      -
+        label: Mirror (theme)
+        value: mp-sb-character-mirror
+      -
+        label: Beyond (2024 rules)
+        value: mp-sb-character-beyond
+      -
+        label: Classic tome (2014)
+        value: mp-sb-character-classic
+      -
+        label: Paper journal
+        value: mp-sb-character-paper
+      -
+        label: VTT sheet
+        value: mp-sb-character-vtt
+      -
+        label: VTT sheet, dark
+        value: mp-sb-character-vttdark
+      -
+        label: Arcane grimoire
+        value: mp-sb-character-grimoire
+      -
+        label: Plain
+        value: mp-sb-character-plain
+  -
+    id: mp-sb-companion
+    title: Companions
+    description: Familiars, mounts and pets
+    type: class-select
+    allowEmpty: false
+    default: mp-sb-companion-mirror
+    options:
+      -
+        label: Mirror (theme)
+        value: mp-sb-companion-mirror
+      -
+        label: Beyond (2024 rules)
+        value: mp-sb-companion-beyond
+      -
+        label: Classic tome (2014)
+        value: mp-sb-companion-classic
+      -
+        label: Paper journal
+        value: mp-sb-companion-paper
+      -
+        label: VTT sheet
+        value: mp-sb-companion-vtt
+      -
+        label: VTT sheet, dark
+        value: mp-sb-companion-vttdark
+      -
+        label: Arcane grimoire
+        value: mp-sb-companion-grimoire
+      -
+        label: Plain
+        value: mp-sb-companion-plain
+  -
+    id: mp-statblock-texture
+    title: Statblock texture
+    description: The pattern behind Atlas VTT statblocks
+    type: class-select
+    allowEmpty: false
+    default: mp-texture-contour
+    options:
+      -
+        label: Contour lines
+        value: mp-texture-contour
+      -
+        label: Hive cells
+        value: mp-texture-hive
+      -
+        label: Shattered glass
+        value: mp-texture-cracks
+      -
+        label: Starfield
+        value: mp-texture-stars
+      -
+        label: Brushed silver
+        value: mp-texture-brushed
+      -
+        label: None
+        value: mp-texture-none
+  -
+    id: mp-no-statblock-breaks
+    title: Turn off broken statblock edges
+    description: Keep statblocks whole instead of missing a shard at a corner and an edge
+    type: class-toggle
+    default: false
+  -
+    id: mp-diaries
+    title: Character diaries
+    description: Diary pages, character overviews and session notes
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: mp-diary-page
+    title: Diary pages
+    description: Pages with cssclasses diary
+    type: class-select
+    allowEmpty: false
+    default: mp-diary-ink
+    options:
+      -
+        label: Ink notebook (follows light and dark)
+        value: mp-diary-ink
+      -
+        label: Parchment (always light)
+        value: mp-diary-parchment
+      -
+        label: Plain (theme page)
+        value: mp-diary-plain
+  -
+    id: mp-diary-serif-titles
+    title: Serif diary titles
+    description: Write diary titles in the serif font instead of handwriting
+    type: class-toggle
+  -
+    id: mp-session-color
+    title: Session colour
+    description: Session headers, the sessions hub and recap callouts
+    type: variable-color
+    format: hex
+    default: '#5fc4b8'
+  -
+    id: mp-colours
+    title: Colours
+    description: Accent palette, surface and callout colours
+    type: heading
+    level: 2
+    collapsed: true
   -
     id: mp-palette
     title: Accent palette
@@ -90,6 +426,7 @@ settings:
   -
     id: mp-type
     title: Typography
+    description: Heading and body fonts, page width
     type: heading
     level: 2
     collapsed: true
@@ -122,294 +459,6 @@ settings:
     max: 1100
     step: 20
     format: px
-  -
-    id: mp-styles
-    title: Effect strength
-    type: heading
-    level: 2
-    collapsed: false
-  -
-    id: mp-callout-style
-    title: Callout style
-    description: High is framed glass with corner brackets and a glint; Minimal is a plain tinted box with a coloured edge
-    type: class-select
-    allowEmpty: false
-    default: mp-callout-high
-    options:
-      -
-        label: High
-        value: mp-callout-high
-      -
-        label: Medium
-        value: mp-callout-medium
-      -
-        label: Minimal
-        value: mp-callout-minimal
-  -
-    id: mp-quote-style
-    title: Blockquote style
-    description: High is a glass pane with a large quotation mark; Minimal is a simple line on the left
-    type: class-select
-    allowEmpty: false
-    default: mp-quote-high
-    options:
-      -
-        label: High
-        value: mp-quote-high
-      -
-        label: Medium
-        value: mp-quote-medium
-      -
-        label: Minimal
-        value: mp-quote-minimal
-  -
-    id: mp-drop-cap
-    title: Drop cap
-    description: A large first letter on the paragraph right after a note's title
-    type: class-toggle
-    default: false
-  -
-    id: mp-no-heading-ornaments
-    title: Turn off heading ornaments
-    description: No diamond before level-3 headings
-    type: class-toggle
-    default: false
-  -
-    id: mp-effects
-    title: Effects
-    type: heading
-    level: 2
-    collapsed: true
-  -
-    id: mp-no-sheen
-    title: Turn off heading sheen
-    description: Plain heading colour instead of the silver gradient
-    type: class-toggle
-    default: false
-  -
-    id: mp-no-reflection
-    title: Turn off reflected rule
-    description: No mirrored line under the first two heading levels
-    type: class-toggle
-    default: false
-  -
-    id: mp-glass-blur
-    title: Glass blur
-    description: Blur behind callouts, menus and cards (0 turns glass off)
-    type: variable-number-slider
-    default: 10
-    min: 0
-    max: 24
-    step: 1
-    format: px
-  -
-    id: mp-no-starfield
-    title: Turn off night sky
-    description: Plain background in the graph view
-    type: class-toggle
-    default: false
-  -
-    id: mp-no-emblem
-    title: Turn off page emblem
-    description: No small mirror-shard emblem in the bottom-right corner of notes
-    type: class-toggle
-    default: false
-  -
-    id: mp-no-cracks
-    title: Turn off mirror cracks
-    description: No cracked-glass lines over the graph view
-    type: class-toggle
-    default: false
-  -
-    id: mp-statblock-texture
-    title: Statblock texture
-    description: The pattern behind Atlas VTT statblocks
-    type: class-select
-    allowEmpty: false
-    default: mp-texture-contour
-    options:
-      -
-        label: Contour lines
-        value: mp-texture-contour
-      -
-        label: Hive cells
-        value: mp-texture-hive
-      -
-        label: Shattered glass
-        value: mp-texture-cracks
-      -
-        label: Starfield
-        value: mp-texture-stars
-      -
-        label: Brushed silver
-        value: mp-texture-brushed
-      -
-        label: None
-        value: mp-texture-none
-  -
-    id: mp-no-statblock-breaks
-    title: Turn off broken statblock edges
-    description: Keep statblocks whole instead of missing a shard at a corner and an edge
-    type: class-toggle
-    default: false
-  -
-    id: mp-sb-designs
-    title: Statblock designs
-    description: A look for each kind of Atlas VTT statblock
-    type: heading
-    level: 2
-    collapsed: true
-  -
-    id: mp-sb-npc
-    title: NPCs
-    description: NPC and Important NPC statblocks
-    type: class-select
-    allowEmpty: false
-    default: mp-sb-npc-mirror
-    options:
-      -
-        label: Mirror (theme)
-        value: mp-sb-npc-mirror
-      -
-        label: Beyond (2024 rules)
-        value: mp-sb-npc-beyond
-      -
-        label: Classic tome (2014)
-        value: mp-sb-npc-classic
-      -
-        label: Paper journal
-        value: mp-sb-npc-paper
-      -
-        label: Plain
-        value: mp-sb-npc-plain
-  -
-    id: mp-sb-monster
-    title: Monsters
-    description: Creature statblocks from the bestiary
-    type: class-select
-    allowEmpty: false
-    default: mp-sb-monster-mirror
-    options:
-      -
-        label: Mirror (theme)
-        value: mp-sb-monster-mirror
-      -
-        label: Beyond (2024 rules)
-        value: mp-sb-monster-beyond
-      -
-        label: Classic tome (2014)
-        value: mp-sb-monster-classic
-      -
-        label: Paper journal
-        value: mp-sb-monster-paper
-      -
-        label: Plain
-        value: mp-sb-monster-plain
-  -
-    id: mp-sb-boss
-    title: Bosses
-    description: Boss and Dormant Boss statblocks
-    type: class-select
-    allowEmpty: false
-    default: mp-sb-boss-mirror
-    options:
-      -
-        label: Mirror (theme)
-        value: mp-sb-boss-mirror
-      -
-        label: Beyond (2024 rules)
-        value: mp-sb-boss-beyond
-      -
-        label: Classic tome (2014)
-        value: mp-sb-boss-classic
-      -
-        label: Paper journal
-        value: mp-sb-boss-paper
-      -
-        label: Plain
-        value: mp-sb-boss-plain
-  -
-    id: mp-sb-character
-    title: Characters
-    description: Player character sheets
-    type: class-select
-    allowEmpty: false
-    default: mp-sb-character-mirror
-    options:
-      -
-        label: Mirror (theme)
-        value: mp-sb-character-mirror
-      -
-        label: Beyond (2024 rules)
-        value: mp-sb-character-beyond
-      -
-        label: Classic tome (2014)
-        value: mp-sb-character-classic
-      -
-        label: Paper journal
-        value: mp-sb-character-paper
-      -
-        label: Plain
-        value: mp-sb-character-plain
-  -
-    id: mp-sb-companion
-    title: Companions
-    description: Familiars, mounts and pets
-    type: class-select
-    allowEmpty: false
-    default: mp-sb-companion-mirror
-    options:
-      -
-        label: Mirror (theme)
-        value: mp-sb-companion-mirror
-      -
-        label: Beyond (2024 rules)
-        value: mp-sb-companion-beyond
-      -
-        label: Classic tome (2014)
-        value: mp-sb-companion-classic
-      -
-        label: Paper journal
-        value: mp-sb-companion-paper
-      -
-        label: Plain
-        value: mp-sb-companion-plain
-  -
-    id: mp-diaries
-    title: Character diaries
-    description: Diary pages, character overviews and session notes
-    type: heading
-    level: 2
-    collapsed: true
-  -
-    id: mp-diary-page
-    title: Diary pages
-    description: Pages with cssclasses diary
-    type: class-select
-    allowEmpty: false
-    default: mp-diary-ink
-    options:
-      -
-        label: Ink notebook (follows light and dark)
-        value: mp-diary-ink
-      -
-        label: Parchment (always light)
-        value: mp-diary-parchment
-      -
-        label: Plain (theme page)
-        value: mp-diary-plain
-  -
-    id: mp-diary-serif-titles
-    title: Serif diary titles
-    description: Write diary titles in the serif font instead of handwriting
-    type: class-toggle
-  -
-    id: mp-session-color
-    title: Session colour
-    description: Session headers, the sessions hub and recap callouts
-    type: variable-color
-    format: hex
-    default: '#5fc4b8'
   -
     id: mp-labels
     title: Labels
@@ -4017,10 +4066,11 @@ body:not(.mp-no-statblock-breaks) .atlas-statblock .atlas-statblock-body::before
 }
 
 /* ---------- Statblock designs ------------------------------------------
-   Style Settings > Statblock design picks a look for each kind of statblock:
+   Style Settings > Statblocks picks a look for each kind of statblock:
    Mirror (the theme's own), Beyond (2024 rules), Classic tome (2014),
-   Paper journal or Plain. NPCs include Important NPCs; Bosses include
-   Dormant Bosses. Generated rules: edit sb_designs.py, not by hand. */
+   Paper journal, VTT sheet (light or dark), Arcane grimoire or Plain.
+   NPCs include Important NPCs; Bosses include Dormant Bosses.
+   Generated rules: edit sb_designs2.py, not by hand. */
 
 :is(body.mp-sb-npc-beyond .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-beyond .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-beyond .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-beyond .atlas-statblock[data-layout*="character"], body.mp-sb-companion-beyond .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-classic .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-classic .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-classic .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-classic .atlas-statblock[data-layout*="character"], body.mp-sb-companion-classic .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-paper .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-paper .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-paper .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-paper .atlas-statblock[data-layout*="character"], body.mp-sb-companion-paper .atlas-statblock[data-layout*="companion"]):not(#mp-sb) {
   --background-primary: var(--sbp-bg);
@@ -4280,6 +4330,244 @@ body:not(.mp-no-statblock-breaks) .atlas-statblock .atlas-statblock-body::before
   opacity: 0.85;
 }
 :is(body.mp-sb-npc-paper .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-paper .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-paper .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-paper .atlas-statblock[data-layout*="character"], body.mp-sb-companion-paper .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-header__text::after { font-family: var(--sbp-label-font); border-style: dashed; }
+
+
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) {
+  --background-primary: var(--sbv-card);
+  --background-primary-alt: var(--sbv-head);
+  --background-secondary: var(--sbv-head);
+  --background-modifier-border: var(--sbv-border);
+  --background-modifier-hover: color-mix(in srgb, var(--sbv-accent) 10%, transparent);
+  --text-normal: var(--sbv-ink);
+  --text-muted: var(--sbv-muted);
+  --text-faint: color-mix(in srgb, var(--sbv-muted) 55%, transparent);
+  --text-accent: var(--sbv-accent);
+  --text-accent-hover: var(--sbv-accent);
+  --interactive-accent: var(--sbv-accent);
+  --link-color: var(--sbv-accent);
+  --mp-accent: var(--sbv-accent);
+  --mp-rank: var(--sbv-accent);
+  --mp-silver-hi: var(--sbv-ink);
+  --mp-silver-lo: var(--sbv-muted);
+  --mp-glass: transparent;
+  --mp-glass-shine: transparent;
+  color-scheme: var(--sbv-scheme);
+  color: var(--sbv-ink);
+  font-family: var(--sbv-body-font);
+  clip-path: none;
+  border: 1px solid var(--sbv-border);
+  border-radius: 12px;
+  background: var(--sbv-page);
+  box-shadow: var(--sbv-shadow);
+}
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-statblock-body { --mp-type-ink: var(--sbv-type-ink); padding: 14px; background: none; }
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-statblock-body::before { content: none; }
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-header {
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--sbv-border);
+  border-radius: 10px;
+  background: var(--sbv-card);
+  box-shadow: var(--sbv-card-shadow);
+}
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-heading {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--sbv-title);
+  filter: none;
+  text-shadow: var(--sbv-title-glow, none);
+  font-family: var(--sbv-title-font);
+  font-size: 1.55em;
+  font-weight: 700;
+  letter-spacing: var(--sbv-title-spacing, 0);
+}
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) :is(.atlas-sb-header__subtitle, .atlas-sb-line) { font-family: var(--sbv-body-font); color: var(--sbv-muted); }
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) :is(.atlas-sb-label, .atlas-sb-labelled--run-in > .atlas-sb-label, .atlas-sb-metric__heading, .atlas-sb-spell-level) {
+  font-family: var(--sbv-body-font);
+  font-size: 1em;
+  font-variant: normal;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--sbv-ink);
+}
+/* AC, Initiative, Speed: small cards with the label on top */
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-row > .atlas-sb-item > .atlas-sb-stat.atlas-sb-labelled--stacked,
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-metric {
+  padding: 6px 12px 7px;
+  border: 1px solid var(--sbv-border);
+  border-radius: 10px;
+  background: var(--sbv-card);
+  box-shadow: var(--sbv-card-shadow);
+  text-align: center;
+}
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-labelled--stacked > .atlas-sb-label,
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-metric__heading {
+  font-size: 0.68em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sbv-muted);
+}
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) :is(.atlas-sb-metric__value, .atlas-sb-stat.atlas-sb-labelled--stacked .atlas-sb-value) {
+  font-family: var(--sbv-body-font);
+  font-size: 1.3em;
+  font-weight: 700;
+  color: var(--sbv-ink);
+  text-shadow: none;
+}
+/* ability scores: a card per pair, the score large, modifier and save as pills */
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-scores--table { gap: 8px; }
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-score-group {
+  padding: 6px 8px;
+  border: 1px solid var(--sbv-border);
+  border-radius: 10px;
+  background: var(--sbv-card);
+  box-shadow: var(--sbv-card-shadow);
+}
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-score-group th[scope="col"] { font-size: 0.62em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sbv-muted); }
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-score-group th[scope="row"] {
+  font-family: var(--sbv-body-font);
+  font-size: 0.78em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sbv-muted);
+}
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-score-group th[scope="row"] + td { font-family: var(--sbv-body-font); font-size: 1.25em; font-weight: 700; color: var(--sbv-ink); }
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-score-group .atlas-sb-score-column { padding: 2px 3px; text-align: center; background: none; }
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-score-group .atlas-sb-score-column > * {
+  display: inline-block;
+  min-width: 2.3em;
+  padding: 1px 6px;
+  border: 1px solid var(--sbv-border);
+  border-radius: 999px;
+  background: var(--sbv-head);
+  font-weight: 700;
+  color: var(--sbv-ink);
+}
+/* section headings: a tinted bar */
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-section-heading {
+  padding-left: 0 !important;
+  font-family: var(--sbv-head-font, var(--sbv-body-font));
+  font-size: 0.8em;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sbv-head-ink);
+  text-shadow: none;
+}
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-section-heading::before { content: none; }
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-section-heading__row {
+  margin-top: 6px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: var(--sbv-head);
+}
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-section-heading .atlas-sb-rule { display: none; }
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) :is(.atlas-sb-rule, .atlas-sb-divider) { height: 1px; background: var(--sbv-border); opacity: 1; }
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-columns { column-rule: 0; }
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-trait-name { font-weight: 700; color: var(--sbv-title); }
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) :is(.atlas-sb-image-placeholder, .atlas-sb-portrait img) { border: 1px solid var(--sbv-border); border-radius: 10px; box-shadow: none; }
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) :is(.atlas-sb-spells, .atlas-sb-spell-list) > li::before { box-shadow: none; }
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-counter__pip { box-shadow: none; }
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-header__text::before {
+  color: var(--sbv-accent);
+  background: color-mix(in srgb, var(--sbv-accent) 10%, transparent);
+  border-color: color-mix(in srgb, var(--sbv-accent) 45%, transparent);
+}
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"], body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-header > .atlas-sb-item[data-block="image"]::before { box-shadow: none; }
+
+
+/* VTT sheet: a character sheet from an online tabletop. Grey page, white
+   cards, small uppercase labels, scores with pill modifiers. */
+:is(body.mp-sb-npc-vtt .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vtt .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vtt .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vtt .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vtt .atlas-statblock[data-layout*="companion"]):not(#mp-sb) {
+  --sbv-scheme: light;
+  --sbv-page: #eef0f3;
+  --sbv-card: #ffffff;
+  --sbv-head: #e3e6eb;
+  --sbv-border: #cfd4db;
+  --sbv-ink: #23262d;
+  --sbv-muted: #6b7280;
+  --sbv-title: #23262d;
+  --sbv-head-ink: #3a3f49;
+  --sbv-accent: #6d4ed8;
+  --sbv-type-ink: color-mix(in srgb, var(--mp-type) 55%, black);
+  --sbv-title-font: var(--font-interface);
+  --sbv-body-font: var(--font-interface);
+  --sbv-shadow: 0 8px 24px rgb(0 0 0 / 0.28);
+  --sbv-card-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+
+/* VTT sheet, dark: the same sheet in a dark interface. */
+:is(body.mp-sb-npc-vttdark .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-vttdark .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-vttdark .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-vttdark .atlas-statblock[data-layout*="character"], body.mp-sb-companion-vttdark .atlas-statblock[data-layout*="companion"]):not(#mp-sb) {
+  --sbv-scheme: dark;
+  --sbv-page: #1b1d22;
+  --sbv-card: #25282f;
+  --sbv-head: #30343d;
+  --sbv-border: #3b404b;
+  --sbv-ink: #e7e9ee;
+  --sbv-muted: #9aa2b1;
+  --sbv-title: #f2f3f6;
+  --sbv-head-ink: #cdd2dc;
+  --sbv-accent: #a48bff;
+  --sbv-type-ink: color-mix(in srgb, var(--mp-type) 75%, white);
+  --sbv-title-font: var(--font-interface);
+  --sbv-body-font: var(--font-interface);
+  --sbv-shadow: 0 10px 28px rgb(0 0 0 / 0.5);
+  --sbv-card-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset;
+}
+
+
+/* Arcane grimoire: a page of a wizard's spellbook. Midnight violet, gold
+   small capitals, a faint rune circle, cards framed in thin gold. */
+:is(body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) {
+  --sbv-scheme: dark;
+  --sbv-page:
+    radial-gradient(ellipse 70% 55% at 88% 0%, rgb(150 100 255 / 0.28), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 0% 100%, rgb(90 60 200 / 0.22), transparent 70%),
+    #120e24;
+  --sbv-card: rgb(255 255 255 / 0.035);
+  --sbv-head: rgb(217 183 106 / 0.1);
+  --sbv-border: rgb(217 183 106 / 0.32);
+  --sbv-ink: #ece6f7;
+  --sbv-muted: #b3a7cf;
+  --sbv-title: #e8c983;
+  --sbv-head-ink: #e8c983;
+  --sbv-accent: #e8c983;
+  --sbv-type-ink: color-mix(in srgb, var(--mp-type) 70%, white);
+  --sbv-title-font: var(--mp-serif);
+  --sbv-head-font: var(--mp-serif);
+  --sbv-body-font: var(--mp-serif);
+  --sbv-title-spacing: 0.04em;
+  --sbv-title-glow: 0 0 18px rgb(160 110 255 / 0.55);
+  --sbv-shadow: 0 0 0 1px rgb(217 183 106 / 0.15) inset, 0 12px 32px rgb(0 0 0 / 0.55);
+  --sbv-card-shadow: 0 0 0 3px rgb(217 183 106 / 0.05) inset;
+  border-color: rgb(217 183 106 / 0.45);
+}
+:is(body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-statblock-body { position: relative; }
+:is(body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-statblock-body::after {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 230px;
+  height: 230px;
+  pointer-events: none;
+  background: url("data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27 fill=%27none%27 stroke=%27%23d9b76a%27 stroke-linecap=%27round%27%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2796%27 stroke-width=%271.2%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2784%27 stroke-width=%27.8%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2752%27 stroke-width=%27.8%27/%3E%3Cpath d=%27M186.0 100.0L194.0 100.0%27/%3E%3Cpath d=%27M183.1 122.3L190.8 124.3%27/%3E%3Cpath d=%27M174.5 143.0L181.4 147.0%27/%3E%3Cpath d=%27M160.8 160.8L166.5 166.5%27/%3E%3Cpath d=%27M143.0 174.5L147.0 181.4%27/%3E%3Cpath d=%27M122.3 183.1L124.3 190.8%27/%3E%3Cpath d=%27M100.0 186.0L100.0 194.0%27/%3E%3Cpath d=%27M77.7 183.1L75.7 190.8%27/%3E%3Cpath d=%27M57.0 174.5L53.0 181.4%27/%3E%3Cpath d=%27M39.2 160.8L33.5 166.5%27/%3E%3Cpath d=%27M25.5 143.0L18.6 147.0%27/%3E%3Cpath d=%27M16.9 122.3L9.2 124.3%27/%3E%3Cpath d=%27M14.0 100.0L6.0 100.0%27/%3E%3Cpath d=%27M16.9 77.7L9.2 75.7%27/%3E%3Cpath d=%27M25.5 57.0L18.6 53.0%27/%3E%3Cpath d=%27M39.2 39.2L33.5 33.5%27/%3E%3Cpath d=%27M57.0 25.5L53.0 18.6%27/%3E%3Cpath d=%27M77.7 16.9L75.7 9.2%27/%3E%3Cpath d=%27M100.0 14.0L100.0 6.0%27/%3E%3Cpath d=%27M122.3 16.9L124.3 9.2%27/%3E%3Cpath d=%27M143.0 25.5L147.0 18.6%27/%3E%3Cpath d=%27M160.8 39.2L166.5 33.5%27/%3E%3Cpath d=%27M174.5 57.0L181.4 53.0%27/%3E%3Cpath d=%27M183.1 77.7L190.8 75.7%27/%3E%3Cpath d=%27M100 16L172.7 142L27.3 142Z%27 stroke-width=%271%27/%3E%3Cpath d=%27M100 184L27.3 58L172.7 58Z%27 stroke-width=%271%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%278%27 stroke-width=%271%27/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.18;
+  rotate: 12deg;
+}
+:is(body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-heading { font-variant: small-caps; font-size: 1.7em; }
+:is(body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-section-heading { font-variant: small-caps; font-size: 1.05em; letter-spacing: 0.08em; text-transform: none; }
+:is(body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-section-heading__row {
+  border-radius: 0;
+  background: linear-gradient(90deg, rgb(217 183 106 / 0.16), transparent 85%);
+  border-bottom: 1px solid rgb(217 183 106 / 0.4);
+}
+:is(body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-score-group th[scope="row"] + td { color: var(--sbv-title); }
+:is(body.mp-sb-npc-grimoire .atlas-statblock[data-layout*="npc"], body.mp-sb-monster-grimoire .atlas-statblock:is([data-layout*="creature"], [data-layout*="monster"]), body.mp-sb-boss-grimoire .atlas-statblock:is([data-layout*="boss"], [data-layout*="dormant"]), body.mp-sb-character-grimoire .atlas-statblock[data-layout*="character"], body.mp-sb-companion-grimoire .atlas-statblock[data-layout*="companion"]):not(#mp-sb) .atlas-sb-trait-name { font-style: italic; }
 
 
 /* Plain: the same information without the theme's glass, glow or textures. */
