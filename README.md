@@ -227,6 +227,17 @@ How it works: Atlas can't hand a field's value to CSS, so the Mirrored Realms Cr
 <a id="make-it-yours"></a>
 <img src="docs/readme/parts/head-extend.png" alt="Make it yours" width="100%">
 
+### Statblock design for one note
+
+Style Settings picks a design for each kind of statblock. To give one creature its own, add a class to its note's `cssclasses`:
+
+```yaml
+cssclasses:
+  - statblock-grimoire
+```
+
+The classes are `statblock-mirror`, `statblock-beyond`, `statblock-classic`, `statblock-paper`, `statblock-vtt`, `statblock-vttdark`, `statblock-grimoire` and `statblock-plain`. It applies where the note itself is open. A tag can't do this, because Obsidian doesn't show tags to themes.
+
 ### Bestiary titles
 
 Add `bestiary` to a creature note's `cssclasses`. Its title becomes centred, letter-spaced silver capitals with a *Bestiary* label above (rename it under Style Settings > Labels), a diamond below, and a diagonal slice of the name knocked out of place like a broken pane (in reading view).
