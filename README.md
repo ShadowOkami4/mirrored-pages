@@ -17,7 +17,7 @@
 
 <br>
 
-Made for [The Mirrored Realms](https://github.com/ShadowOkami4/Mirrorgate), a tabletop RPG setting written as an Obsidian vault, but it works in any vault.
+Made for [The Mirrored Realms](https://github.com/ShadowOkami4/Mirrorgate), a tabletop RPG setting written as an Obsidian vault, but it works in any vault: a campaign you run, a player's diary, or everyday notes. Everything setting-specific is opt-in, and every word the theme draws itself can be renamed or translated under **Labels**.
 
 <a id="a-look-inside"></a>
 <img src="docs/readme/parts/head-look.png" alt="A look inside" width="100%">
@@ -120,6 +120,7 @@ Install [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) to
 | Diary pages | Ink notebook (default, follows light and dark), Parchment, Plain |
 | Serif diary titles | Serif font instead of handwriting |
 | Session colour | Colour of session headers and recap callouts |
+| Labels | The words the theme draws itself: GM and player ribbons, bestiary labels, the vault and dice titles, the letter on the wax seal |
 
 <a id="installing"></a>
 <img src="docs/readme/parts/head-install.png" alt="Installing" width="100%">
@@ -180,7 +181,7 @@ Each keyword has its own design, not just its own colour:
 | `[!divine]` / `[!holy]` | golden rays from above |
 | `[!arcane]` / `[!magic]` | a rune circle |
 | `[!weather]` | slanted rain |
-| `[!professor]` / `[!phineas]` | **the Professor's annotation**: ink-blue ruled vellum with a red margin line, a Phantomhive wax seal (a hive-cell hexagon around a P), a folded corner, a satin bookmark ribbon, and the title signed beneath the quote with a pen flourish |
+| `[!signed]` / `[!professor]` / `[!phineas]` | **a signed note** (made for the Professor's annotations): ink-blue ruled vellum with a red margin line, a Phantomhive wax seal (a hive-cell hexagon around a P), a folded corner, a satin bookmark ribbon, and the title signed beneath the quote with a pen flourish |
 
 With *Callout style: Minimal* they all fall back to a plain tinted box. `docs/design-test.md` shows every design in the theme on one page.
 
@@ -228,7 +229,7 @@ How it works: Atlas can't hand a field's value to CSS, so the Mirrored Realms Cr
 
 ### Bestiary titles
 
-Add `bestiary` to a creature note's `cssclasses`. Its title becomes centred, letter-spaced silver capitals with a *Mirrorgate Bestiary* label above, a diamond below, and a diagonal slice of the name knocked out of place like a broken pane (in reading view).
+Add `bestiary` to a creature note's `cssclasses`. Its title becomes centred, letter-spaced silver capitals with a *Bestiary* label above (rename it under Style Settings > Labels), a diamond below, and a diagonal slice of the name knocked out of place like a broken pane (in reading view).
 
 Add `boss` as well for a boss: the name breaks into four crimson shards knocked apart, with a faint red crack behind it and three diamonds on the rule.
 

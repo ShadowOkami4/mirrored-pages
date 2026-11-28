@@ -410,6 +410,57 @@ settings:
     type: variable-color
     format: hex
     default: '#5fc4b8'
+  -
+    id: mp-labels
+    title: Labels
+    description: Words the theme draws itself, to translate or rename
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: mp-label-gm
+    title: GM callout ribbon
+    type: variable-text
+    default: GM only
+    quotes: true
+  -
+    id: mp-label-player
+    title: Player info ribbon
+    type: variable-text
+    default: Player info
+    quotes: true
+  -
+    id: mp-label-bestiary
+    title: Bestiary title label
+    type: variable-text
+    default: Bestiary
+    quotes: true
+  -
+    id: mp-label-bestiary-boss
+    title: Bestiary title label for bosses
+    type: variable-text
+    default: Bestiary · Boss
+    quotes: true
+  -
+    id: mp-label-vault
+    title: Vault name label
+    description: Above the vault name in the sidebar
+    type: variable-text
+    default: Vault
+    quotes: true
+  -
+    id: mp-label-dice
+    title: Dice panel title
+    type: variable-text
+    default: Dice
+    quotes: true
+  -
+    id: mp-seal-letter
+    title: Letter on the wax seal
+    description: Of the [!signed] callout
+    type: variable-text
+    default: P
+    quotes: true
 */
 
 /* ---------- Fonts ------------------------------------------------------- */
@@ -664,6 +715,19 @@ body:not(.mp-no-reflection) .markdown-source-view.mod-cm6 .cm-line.HyperMD-heade
 }
 .modal { border: 1px solid var(--mp-glass-edge); box-shadow: var(--shadow-l), inset 0 1px 0 var(--mp-glass-shine); }
 
+/* ---------- Labels ---------------------------------------------------------
+   Words the theme draws itself. Style Settings > Labels changes them, so they
+   can be translated or renamed for your own world. */
+body {
+  --mp-label-gm: "GM only";
+  --mp-label-player: "Player info";
+  --mp-label-bestiary: "Bestiary";
+  --mp-label-bestiary-boss: "Bestiary · Boss";
+  --mp-label-vault: "Vault";
+  --mp-label-dice: "Dice";
+  --mp-seal-letter: "P";
+}
+
 /* ---------- Callouts: framed mirror panels ----------------------------- */
 /* A glass pane in a thin frame: tinted title band, round icon badge,
    silver corner brackets and a diagonal glint. */
@@ -711,7 +775,7 @@ body:not(.mp-no-reflection) .markdown-source-view.mod-cm6 .cm-line.HyperMD-heade
 .callout:is([data-callout="divine"], [data-callout="holy"]) { --mp-c: #f0cf6a; --callout-icon: lucide-sun; }
 .callout:is([data-callout="arcane"], [data-callout="magic"]) { --mp-c: #7c8cf0; --callout-icon: lucide-wand-sparkles; }
 .callout[data-callout="weather"] { --mp-c: #7fa8c8; --callout-icon: lucide-cloud-rain; }
-.callout:is([data-callout="professor"], [data-callout="phineas"]) { --mp-c: #d9b76a; --callout-icon: lucide-feather; }
+.callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) { --mp-c: #d9b76a; --callout-icon: lucide-feather; }
 
 .callout {
   --callout-padding: 0;
@@ -798,7 +862,7 @@ body:not(.mp-no-reflection) .markdown-source-view.mod-cm6 .cm-line.HyperMD-heade
   background: var(--mp-c);
   border-bottom-left-radius: var(--radius-m);
 }
-.callout[data-callout="gm"]::after { content: "GM only"; }
+.callout[data-callout="gm"]::after { content: var(--mp-label-gm); }
 .callout[data-callout="gm"] .callout-title,
 .callout[data-callout="player"] .callout-title { padding-right: 7.5em; }
 
@@ -814,7 +878,7 @@ body:not(.mp-no-reflection) .markdown-source-view.mod-cm6 .cm-line.HyperMD-heade
     linear-gradient(160deg, color-mix(in srgb, var(--mp-player) 14%, transparent), transparent 65%),
     color-mix(in srgb, var(--mp-player) 6%, var(--mp-glass));
 }
-.callout[data-callout="player"]::after { content: "Player info"; }
+.callout[data-callout="player"]::after { content: var(--mp-label-player); }
 .callout[data-callout="player"] .callout-content { font-family: var(--mp-serif); font-size: 1.03em; }
 .theme-light .callout[data-callout="player"] .callout-content { color: #3b3222; }
 
@@ -922,13 +986,13 @@ body:not(.mp-no-reflection) .markdown-source-view.mod-cm6 .cm-line.HyperMD-heade
 .callout[data-callout="inventory"] th:not(:first-child) { text-align: center; width: 1%; white-space: nowrap; }
 /* appearance and personality: a two-column list of short facts */
 .callout:is([data-callout="appearance"], [data-callout="personality"]) .callout-content ul {
-  columns: 2 14em;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14em, 1fr));
   column-gap: 24px;
   padding-left: 0;
   list-style: none;
 }
 .callout:is([data-callout="appearance"], [data-callout="personality"]) .callout-content li {
-  break-inside: avoid;
   margin: 0 0 6px;
   padding: 3px 0 3px 10px;
   border-left: 2px solid color-mix(in srgb, var(--mp-c) 45%, transparent);
@@ -1380,11 +1444,12 @@ body:not(.mp-callout-minimal) .callout[data-callout="weather"] {
 }
 
 /* ---------- The Professor's annotations ---------------------------------
-   [!professor] (or [!phineas]): a note from Professor Phineas Phantomhive II,
+   [!signed] (or [!professor], [!phineas]): a signed note pinned into the page.
+   Made for Professor Phineas Phantomhive II,
    pinned into the Encyclopedia Kagami. Ink-blue vellum with ruled lines and a
    margin rule, a PⅡ ex-libris seal, a folded corner, and his name signed
    beneath the quote with a pen flourish. The callout title is the signature. */
-body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"]) {
+body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) {
   --mp-ink: #efe4c6;
   --mp-paper: #0c1322;
   --mp-margin: rgba(200, 90, 90, 0.35);
@@ -1408,7 +1473,7 @@ body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-call
     inset 0 0 40px rgba(0, 0, 0, 0.45);
 }
 /* the folded corner */
-body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"])::before {
+body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"])::before {
   content: "";
   inset: 0 0 auto auto;
   width: 26px;
@@ -1421,8 +1486,8 @@ body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-call
 /* the seal: a blob of crimson wax pressed with the Phantomhive crest. A flat stamped centre,
    a dark groove and a raised lip; offset copies of the blob in the shadow
    give it a lumpy, poured edge; a hive-cell hexagon with a dot at each corner and a P are debossed into it. */
-body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"])::after {
-  content: "P";
+body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"])::after {
+  content: var(--mp-seal-letter);
   position: absolute;
   z-index: 2;
   top: 16px;
@@ -1456,7 +1521,7 @@ body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-call
   pointer-events: none;
 }
 /* the quote */
-body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"]) .callout-content {
+body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) .callout-content {
   order: 1;
   overflow: visible; /* the big quote mark hangs past the text; never scroll */
   position: relative;
@@ -1467,8 +1532,8 @@ body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-call
   color: var(--mp-ink);
   text-shadow: 0 0 1px rgba(0, 0, 0, 0.6);
 }
-body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"]) .callout-content em { color: var(--mp-ink); }
-body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"]) .callout-content::before {
+body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) .callout-content em { color: var(--mp-ink); }
+body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) .callout-content::before {
   content: "\201C";
   position: absolute;
   right: 92px;
@@ -1481,7 +1546,7 @@ body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-call
   pointer-events: none;
 }
 /* the signature */
-body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"]) .callout-title {
+body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) .callout-title {
   order: 2;
   justify-content: flex-end;
   gap: 8px;
@@ -1497,8 +1562,8 @@ body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-call
   letter-spacing: 0.05em;
   color: var(--mp-c);
 }
-body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"]) .callout-title { -webkit-mask: none; }
-body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"]) .callout-title::after {
+body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) .callout-title { -webkit-mask: none; }
+body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) .callout-title::after {
   content: "";
   position: absolute;
   right: 26px;
@@ -1510,19 +1575,19 @@ body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-call
   mask: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 22%22 fill=%22none%22 stroke=%22black%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M4 14 C 40 4, 70 20, 110 11 S 175 3, 200 10 C 214 14, 226 12, 236 6%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M150 15 C 170 19, 196 18, 214 13%22 stroke-width=%220.9%22 opacity=%220.7%22/%3E%3Ccircle cx=%22236%22 cy=%226%22 r=%221.6%22 fill=%22black%22 stroke=%22none%22/%3E%3C/svg%3E") center / contain no-repeat;
   opacity: 0.85;
 }
-body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"]) .callout-title { position: relative; background: none; }
-body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"]) .callout-title-inner::before { content: "\2014\00A0"; }
-body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"]) .callout-icon {
+body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) .callout-title { position: relative; background: none; }
+body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) .callout-title-inner::before { content: "\2014\00A0"; }
+body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) .callout-icon {
   width: 20px;
   height: 20px;
   background: none;
   border: none;
   box-shadow: none;
 }
-body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"]) .callout-icon .svg-icon { width: 15px; height: 15px; }
-body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"]) .callout-fold { display: none; }
+body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) .callout-icon .svg-icon { width: 15px; height: 15px; }
+body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) .callout-fold { display: none; }
 /* a satin bookmark ribbon hanging from the top edge */
-body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"]) .callout-content::after {
+body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) .callout-content::after {
   content: "";
   position: absolute;
   top: 0;
@@ -1534,14 +1599,14 @@ body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-call
   opacity: 0.9;
   pointer-events: none;
 }
-body.theme-light:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"]) .callout-content::after { background: linear-gradient(90deg, #8a2a36, #c24a5a 45%, #8a2a36); }
+body.theme-light:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) .callout-content::after { background: linear-gradient(90deg, #8a2a36, #c24a5a 45%, #8a2a36); }
 /* hover: the card lifts and the seal warms */
-body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"]) { transition: transform 180ms ease, box-shadow 180ms ease; }
-body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"]):hover { transform: translateY(-2px); }
-body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"])::after { transition: filter 180ms ease; }
-body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"]):hover::after { filter: brightness(1.12) saturate(1.1); }
+body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) { transition: transform 180ms ease, box-shadow 180ms ease; }
+body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]):hover { transform: translateY(-2px); }
+body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"])::after { transition: filter 180ms ease; }
+body:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]):hover::after { filter: brightness(1.12) saturate(1.1); }
 /* light: cream paper and sepia ink */
-body.theme-light:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"]) {
+body.theme-light:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) {
   --mp-c: #8a5a1e;
   --mp-ink: #3b2f1e;
   --mp-paper: #f4ecd6;
@@ -1554,24 +1619,24 @@ body.theme-light:not(.mp-callout-minimal) .callout:is([data-callout="professor"]
   background-position: 0 0, 0 0.55em, 0 0;
   box-shadow: 0 10px 24px -12px rgba(60, 40, 10, 0.45), 0 0 0 1px rgba(90, 60, 20, 0.12);
 }
-body.theme-light:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"]) .callout-content { text-shadow: none; }
-body.theme-light:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"])::before {
+body.theme-light:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) .callout-content { text-shadow: none; }
+body.theme-light:not(.mp-callout-minimal) .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"])::before {
   background: linear-gradient(225deg, var(--background-primary) 0 50%, #e2d3ad 50% 100%);
   box-shadow: -2px 2px 4px rgba(60, 40, 10, 0.25);
 }
 /* minimal: a quiet signed quote */
-body.mp-callout-minimal .callout:is([data-callout="professor"], [data-callout="phineas"]) .callout-content { order: 1; font-family: var(--mp-serif); font-style: italic; }
-body.mp-callout-minimal .callout:is([data-callout="professor"], [data-callout="phineas"]) { display: flex; flex-direction: column; }
-body.mp-callout-minimal .callout:is([data-callout="professor"], [data-callout="phineas"]) .callout-title { order: 2; justify-content: flex-end; font-style: italic; }
+body.mp-callout-minimal .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) .callout-content { order: 1; font-family: var(--mp-serif); font-style: italic; }
+body.mp-callout-minimal .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) { display: flex; flex-direction: column; }
+body.mp-callout-minimal .callout:is([data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) .callout-title { order: 2; justify-content: flex-end; font-style: italic; }
 
 /* ---------- Effect strength: callouts ------------------------------------ */
 /* Medium: no corner brackets or glint, softer badge */
-body.mp-callout-medium .callout:not([data-callout="up"], [data-callout="professor"], [data-callout="phineas"])::before { display: none; }
-body.mp-callout-medium .callout:not([data-callout="up"], [data-callout="professor"], [data-callout="phineas"]) {
+body.mp-callout-medium .callout:not([data-callout="up"], [data-callout="professor"], [data-callout="phineas"], [data-callout="signed"])::before { display: none; }
+body.mp-callout-medium .callout:not([data-callout="up"], [data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) {
   background: color-mix(in srgb, var(--mp-c) 8%, var(--mp-glass));
   box-shadow: var(--shadow-s);
 }
-body.mp-callout-medium .callout:not([data-callout="up"], [data-callout="professor"], [data-callout="phineas"]) .callout-icon { box-shadow: none; }
+body.mp-callout-medium .callout:not([data-callout="up"], [data-callout="professor"], [data-callout="phineas"], [data-callout="signed"]) .callout-icon { box-shadow: none; }
 /* Minimal: a tinted box with a coloured left edge, no frame or badge */
 body.mp-callout-minimal .callout:not([data-callout="up"])::before { display: none; }
 body.mp-callout-minimal .callout:not([data-callout="up"]) {
@@ -2000,8 +2065,8 @@ body:not(.mp-diary-plain) .markdown-source-view.diary .cm-sizer {
   position: relative;
   margin-top: 18px;
   margin-bottom: 40px;
-  max-width: calc(var(--file-line-width) + 150px) !important;
-  padding: 48px 56px 60px 96px !important;
+  max-width: calc(var(--file-line-width) + 150px);
+  padding: 48px 56px 60px 96px;
   font-size: 1.07em;
   color: var(--mp-diary-ink);
   font-family: var(--mp-serif);
@@ -2469,6 +2534,39 @@ body:not(.mp-callout-minimal) .callout:is([data-callout="recap"], [data-callout=
 }
 /* end character diaries */
 
+/* ---------- Phones and narrow panes --------------------------------------- */
+@media (max-width: 640px) {
+  body:not(.mp-diary-plain) .markdown-preview-view.diary .markdown-preview-sizer,
+  body:not(.mp-diary-plain) .markdown-source-view.diary .cm-sizer {
+    margin-top: 8px;
+    padding: 28px 16px 36px 42px;
+    font-size: 1em;
+    background:
+      linear-gradient(90deg, transparent 28px, var(--mp-diary-red) 28px 30px, transparent 30px) 0 0 / 100% 100% no-repeat,
+      repeating-linear-gradient(180deg, transparent 0 calc(var(--mp-diary-line) - 1px), var(--mp-diary-rule) calc(var(--mp-diary-line) - 1px) var(--mp-diary-line)),
+      var(--mp-diary-grain),
+      var(--mp-diary-bg);
+    border-radius: 4px 12px 12px 4px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  }
+  body:not(.mp-diary-plain) :is(.markdown-preview-view, .markdown-source-view).diary :is(h1, .inline-title, .cm-header-1) { font-size: 1.9em; }
+  .hub:not(.home) .el-h1 > h1,
+  .hub:not(.home) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1,
+  .markdown-preview-view.session .el-h1 > h1,
+  .markdown-source-view.session .cm-line.HyperMD-header-1 {
+    padding: 20px 14px 18px 60px;
+    font-size: 1.55em;
+  }
+  .hub:not(.home) .el-h1 > h1::before,
+  .markdown-preview-view.session .el-h1 > h1::before { left: 16px; width: 28px; height: 28px; }
+  .markdown-preview-view:is(.character, .character-dashboard) .el-h1 + .el-p > p > .image-embed:only-child img { width: 170px; height: 214px; }
+  body:not(.mp-callout-minimal) .callout:is([data-callout="margin"], [data-callout="aside"]) { max-width: 100%; transform: none; }
+  body:not(.mp-callout-minimal) .callout:is([data-callout="party"], [data-callout="characters"]) .callout-content > ul,
+  .hub .el-h2 + .el-ul > ul { grid-template-columns: 1fr; }
+  body:not(.mp-callout-minimal) .callout:is([data-callout="arcane"], [data-callout="magic"]) .callout-content { padding-right: 20px; }
+  body:not(.mp-callout-minimal) .callout:is([data-callout="arcane"], [data-callout="magic"])::after { opacity: 0.35; }
+}
+
 /* ---------- Bases & embeds --------------------------------------------- */
 .markdown-rendered .internal-embed .bases-view,
 .bases-embed {
@@ -2691,7 +2789,7 @@ body {
   white-space: nowrap;
 }
 .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-name::before {
-  content: "Vault";
+  content: var(--mp-label-vault);
   display: block;
   font-family: var(--font-interface);
   font-variant: normal;
@@ -3148,7 +3246,7 @@ body:not(.mp-no-emblem) .workspace-leaf-content[data-type="markdown"] .view-cont
    on the h1 as data-heading). A small label sits above and a diamond below. */
 .bestiary .el-h1 { position: relative; padding-top: 1.6em; text-align: center; }
 .bestiary .el-h1::before {
-  content: "◆  Mirrorgate Bestiary  ◆";
+  content: "◆  " var(--mp-label-bestiary) "  ◆";
   position: absolute;
   top: 0.2em;
   left: 0;
@@ -3221,7 +3319,7 @@ body:not(.mp-no-emblem) .workspace-leaf-content[data-type="markdown"] .view-cont
    and left. Each pseudo-element covers its shards with the page colour and
    redraws them offset, so the gaps read as cracks. */
 .bestiary.boss .el-h1::before {
-  content: "◆◆◆  Mirrorgate Bestiary · Boss  ◆◆◆";
+  content: "◆◆◆  " var(--mp-label-bestiary-boss) "  ◆◆◆";
   color: color-mix(in srgb, var(--mp-gm) 80%, var(--text-muted));
 }
 .bestiary.boss .el-h1 {
@@ -4327,7 +4425,7 @@ body:not(.mp-framed-panes) .status-bar { border-top: none; box-shadow: inset 0 1
     var(--background-primary);
 }
 .dice-roller-view::before {
-  content: "Dice";
+  content: var(--mp-label-dice);
   display: block;
   padding: 2px 0 6px;
   text-align: center;
@@ -4618,5 +4716,23 @@ body:not(.native-scrollbars) ::-webkit-scrollbar-corner { background: transparen
 @media print {
   .markdown-rendered h1,
   .inline-title { -webkit-text-fill-color: currentColor; background: none; }
-  .callout { backdrop-filter: none; box-shadow: none; }
+  .callout { backdrop-filter: none; box-shadow: none; transform: none; }
+  body:not(.mp-diary-plain) .markdown-preview-view.diary .markdown-preview-sizer {
+    max-width: none;
+    margin: 0;
+    padding: 24px 28px 28px 56px;
+    background:
+      linear-gradient(90deg, transparent 38px, var(--mp-diary-red) 38px 40px, transparent 40px) 0 0 / 100% 100% no-repeat,
+      repeating-linear-gradient(180deg, transparent 0 calc(var(--mp-diary-line) - 1px), var(--mp-diary-rule) calc(var(--mp-diary-line) - 1px) var(--mp-diary-line)),
+      var(--mp-diary-bg);
+    box-shadow: none;
+    border-radius: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body:not(.mp-diary-plain) .markdown-preview-view.diary blockquote,
+  body:not(.mp-diary-plain) .markdown-preview-view.diary .image-embed img { transform: none; }
+  .hub:not(.home) .el-h1 > h1,
+  .markdown-preview-view.session .el-h1 > h1 { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .workspace-leaf-content[data-type="markdown"] .view-content::after { display: none; }
 }
