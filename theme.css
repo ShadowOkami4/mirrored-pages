@@ -504,9 +504,15 @@ settings:
     default: Dice
     quotes: true
   -
+    id: mp-label-wanted
+    title: Wanted poster heading
+    type: variable-text
+    default: Wanted
+    quotes: true
+  -
     id: mp-seal-letter
     title: Letter on the wax seal
-    description: Of the [!signed] callout
+    description: Of the [!signed] callout and letter pages
     type: variable-text
     default: P
     quotes: true
@@ -775,6 +781,7 @@ body {
   --mp-label-vault: "Vault";
   --mp-label-dice: "Dice";
   --mp-seal-letter: "P";
+  --mp-label-wanted: "Wanted";
 }
 
 /* ---------- Callouts: framed mirror panels ----------------------------- */
@@ -2109,6 +2116,8 @@ body:not(.mp-diary-plain) .markdown-source-view.diary .cm-sizer {
   --mp-silver-lo: color-mix(in srgb, var(--mp-diary-head) 55%, var(--mp-diary-bg));
   --mp-glass: color-mix(in srgb, var(--mp-diary-ink) 5%, transparent);
   --background-primary: var(--mp-diary-bg);
+  --metadata-background: color-mix(in srgb, var(--mp-diary-ink) 5%, transparent);
+  --metadata-border-color: color-mix(in srgb, var(--mp-diary-ink) 16%, transparent);
   --table-border-color: color-mix(in srgb, var(--mp-diary-ink) 18%, transparent);
   --p-spacing: var(--mp-diary-line);
   position: relative;
@@ -2615,6 +2624,290 @@ body:not(.mp-callout-minimal) .callout:is([data-callout="recap"], [data-callout=
   body:not(.mp-callout-minimal) .callout:is([data-callout="arcane"], [data-callout="magic"]) .callout-content { padding-right: 20px; }
   body:not(.mp-callout-minimal) .callout:is([data-callout="arcane"], [data-callout="magic"])::after { opacity: 0.35; }
 }
+
+/* ---------- Note designs ----------------------------------------------
+   Layout helpers for any vault.
+   Callouts: [!infobox] a wiki-style box at the right, [!columns] side by side,
+   [!wanted] a bounty poster, [!gallery] pictures in a grid.
+   Page classes: letter (a sealed letter),
+   wide (the full pane width).
+   Image options: ![[picture.png|right]] or |left, |center, |round, |frame. */
+
+/* infobox: floats at the right in reading view, like a wiki's */
+.callout:is([data-callout="infobox"], [data-callout="info-box"]) { --mp-c: var(--mp-accent); --callout-icon: lucide-panel-right; }
+body:not(.mp-callout-minimal) .markdown-preview-view .callout:is([data-callout="infobox"], [data-callout="info-box"]) {
+  float: right;
+  clear: right;
+  width: min(300px, 42%);
+  margin: 0.2em 0 1.2em 1.6em;
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="infobox"], [data-callout="info-box"]) .callout-title {
+  justify-content: center;
+  font-family: var(--mp-serif);
+  font-size: 1.1em;
+  text-align: center;
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="infobox"], [data-callout="info-box"]) .callout-icon { display: none; }
+body:not(.mp-callout-minimal) .callout:is([data-callout="infobox"], [data-callout="info-box"]) .callout-content { padding: 8px 10px 10px; font-size: 0.9em; }
+body:not(.mp-callout-minimal) .callout:is([data-callout="infobox"], [data-callout="info-box"]) .callout-content img {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  margin: 0 auto 4px;
+  object-fit: cover;
+  border-radius: var(--radius-s);
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="infobox"], [data-callout="info-box"]) table { width: 100%; margin: 6px 0 0; border: 0; border-radius: 0; }
+body:not(.mp-callout-minimal) .callout:is([data-callout="infobox"], [data-callout="info-box"]) thead:not(:has(th:not(:empty))) { display: none; }
+body:not(.mp-callout-minimal) .callout:is([data-callout="infobox"], [data-callout="info-box"]) :is(td, th) { padding: 4px 6px; background: none; }
+body:not(.mp-callout-minimal) .callout:is([data-callout="infobox"], [data-callout="info-box"]) td:first-child {
+  width: 38%;
+  font-family: var(--font-interface);
+  font-size: 0.82em;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--mp-c) 60%, var(--text-muted));
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="infobox"], [data-callout="info-box"]) :is(h1, h2, h3, h4, h5, h6) {
+  margin: 10px 0 4px;
+  padding: 3px 6px;
+  font-size: 0.85em;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  background: color-mix(in srgb, var(--mp-c) 12%, transparent);
+  border-radius: var(--radius-s);
+}
+body:not(.mp-callout-minimal) .callout:is([data-callout="infobox"], [data-callout="info-box"]) :is(h1, h2, h3, h4, h5, h6)::after { display: none; }
+
+/* columns: what is inside sits side by side; nested callouts make good columns */
+.callout[data-callout="columns"] { --mp-c: var(--mp-silver-lo); }
+.callout[data-callout="columns"] {
+  clear: both;
+  overflow: visible;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.callout[data-callout="columns"]::before,
+.callout[data-callout="columns"]::after { display: none; }
+.callout[data-callout="columns"] > .callout-title { display: none; }
+.callout[data-callout="columns"] > .callout-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 14px;
+  align-items: start;
+  padding: 0;
+}
+.callout[data-callout="columns"] > .callout-content > * { margin: 0; }
+
+/* wanted: a bounty poster nailed to a board */
+.callout[data-callout="wanted"] { --mp-c: #b5651d; --callout-icon: lucide-scroll; }
+body:not(.mp-callout-minimal) .callout[data-callout="wanted"] {
+  width: min(360px, 100%);
+  margin: 2em auto;
+  padding: 18px 20px 20px;
+  overflow: visible;
+  transform: rotate(-1deg);
+  border: 1px solid #a88a58;
+  border-radius: 2px;
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(110, 70, 20, 0.28)),
+    url("data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27220%27 height=%27220%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 .10 0%27/%3E%3C/filter%3E%3Crect width=%27220%27 height=%27220%27 filter=%27url%28%23n%29%27/%3E%3C/svg%3E"),
+    #e9d9b4;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+  color: #3a2a14;
+  text-align: center;
+}
+body:not(.mp-callout-minimal) .callout[data-callout="wanted"]::before {
+  content: var(--mp-label-wanted);
+  inset: auto;
+  position: static;
+  display: block;
+  font-family: var(--mp-serif);
+  font-size: 2.3em;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #5a2a10;
+  background: none;
+  opacity: 1;
+}
+body:not(.mp-callout-minimal) .callout[data-callout="wanted"]::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d9d9d9, #555 70%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+body:not(.mp-callout-minimal) .callout[data-callout="wanted"] .callout-title {
+  justify-content: center;
+  padding: 4px 0 8px;
+  font-family: var(--mp-serif);
+  font-size: 1.35em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #3a2a14;
+  background: none;
+  border-bottom: 2px solid rgba(90, 42, 16, 0.5);
+}
+body:not(.mp-callout-minimal) .callout[data-callout="wanted"] .callout-icon { display: none; }
+body:not(.mp-callout-minimal) .callout[data-callout="wanted"] .callout-content { padding: 10px 0 0; font-family: var(--mp-serif); color: #3a2a14; }
+body:not(.mp-callout-minimal) .callout[data-callout="wanted"] .callout-content :is(a, em) { color: #3a2a14; }
+body:not(.mp-callout-minimal) .callout[data-callout="wanted"] .callout-content img {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  margin: 4px auto 10px;
+  object-fit: cover;
+  border: 1px solid rgba(90, 42, 16, 0.5);
+  filter: sepia(0.55) contrast(1.05);
+}
+body:not(.mp-callout-minimal) .callout[data-callout="wanted"] .callout-content strong {
+  display: inline-block;
+  font-size: 1.15em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7a1d10;
+}
+
+/* gallery: the pictures inside become a grid of tiles */
+.callout[data-callout="gallery"] { --mp-c: var(--mp-accent); --callout-icon: lucide-images; }
+.callout[data-callout="gallery"] .callout-content p:has(> .image-embed) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+.callout[data-callout="gallery"] .callout-content p:has(> .image-embed) > br { display: none; }
+.callout[data-callout="gallery"] .callout-content p > .image-embed { margin: 0; }
+.callout[data-callout="gallery"] .callout-content p > .image-embed img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: var(--radius-m);
+  border: 1px solid color-mix(in srgb, var(--mp-accent) 25%, transparent);
+  box-shadow: var(--shadow-s);
+  transition: transform 140ms ease;
+}
+.callout[data-callout="gallery"] .callout-content p > .image-embed img:hover { transform: scale(1.03); }
+/* without a title it is just the grid, no frame */
+.callout[data-callout="gallery"]:not(:has(> .callout-title .callout-title-inner:not(:empty))) { border: 0; background: none; box-shadow: none; }
+/* image options: ![[picture.png|right]] and friends. :not(#mp-img) lifts
+   them above the theme's own image frame */
+:is(.markdown-preview-view, .markdown-source-view) .image-embed:has(> img:is([alt~="right"], [alt~="left"])) { max-width: min(45%, 360px); margin-block: 0.3em 0.8em; }
+.markdown-preview-view .image-embed:has(> img[alt~="right"]) { float: right; margin-left: 1.4em; }
+.markdown-preview-view .image-embed:has(> img[alt~="left"]) { float: left; margin-right: 1.4em; }
+:is(.markdown-preview-view, .markdown-source-view) img[alt~="center"]:not(#mp-img) { display: block; margin-inline: auto; }
+:is(.markdown-preview-view, .markdown-source-view) img[alt~="round"]:not(#mp-img) {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mp-accent) 55%, transparent), 0 0 22px color-mix(in srgb, var(--mp-accent) 30%, transparent);
+}
+:is(.markdown-preview-view, .markdown-source-view) img[alt~="frame"]:not(#mp-img) {
+  padding: 6px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: linear-gradient(150deg, var(--mp-silver-hi), var(--mp-silver-lo) 55%, var(--mp-accent));
+  box-shadow: var(--shadow-l);
+}
+/* letter page: cream paper, a signature after --- and a wax seal */
+.markdown-preview-view.letter {
+  --mp-letter-ink: #2e2416;
+  --mp-letter-paper: #f4ead2;
+}
+.markdown-preview-view.letter .markdown-preview-sizer {
+  position: relative;
+  max-width: min(var(--file-line-width), 720px);
+  margin-top: 22px;
+  margin-bottom: 48px;
+  padding: 56px 64px 130px;
+  --text-normal: var(--mp-letter-ink);
+  --text-muted: #6b5a40;
+  --link-color: #7a2a14;
+  --mp-accent: #7a2a14;
+  --mp-silver-hi: #3a2a14;
+  --mp-silver-lo: #7a6646;
+  --background-primary: var(--mp-letter-paper);
+  --background-secondary: rgba(120, 85, 35, 0.08);
+  --metadata-background: rgba(120, 85, 35, 0.07);
+  --metadata-border-color: rgba(120, 85, 35, 0.25);
+  --background-modifier-border: rgba(120, 85, 35, 0.25);
+  --background-modifier-hover: rgba(120, 85, 35, 0.12);
+  --text-faint: #9a8766;
+  --mp-glass: rgba(120, 85, 35, 0.06);
+  --mp-glass-shine: rgba(255, 255, 255, 0.3);
+  color: var(--mp-letter-ink);
+  font-family: var(--mp-serif);
+  font-size: 1.08em;
+  line-height: 1.75;
+  background:
+    radial-gradient(ellipse at 50% 35%, transparent 60%, rgba(120, 80, 30, 0.22)),
+    url("data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27220%27 height=%27220%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 .10 0%27/%3E%3C/filter%3E%3Crect width=%27220%27 height=%27220%27 filter=%27url%28%23n%29%27/%3E%3C/svg%3E"),
+    var(--mp-letter-paper);
+  border: 1px solid #cdb88c;
+  border-radius: 3px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.4);
+}
+.markdown-preview-view.letter :is(h1, h2, h3, .inline-title) {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: #3a2a14;
+  text-shadow: none;
+}
+.markdown-preview-view.letter :is(h1, h2)::after { opacity: 0.35; }
+.markdown-preview-view.letter .el-hr hr { height: 12px; margin: 1.4em 0 0.4em; background: none; }
+.markdown-preview-view.letter .el-hr hr::before,
+.markdown-preview-view.letter .el-hr hr::after { display: none; }
+.markdown-preview-view.letter .el-hr + .el-p > p {
+  font-family: var(--mp-hand, cursive);
+  font-size: 1.45em;
+  line-height: 1.3;
+  text-align: right;
+  color: #23305a;
+  -webkit-text-stroke: 0.4px currentColor;
+}
+.markdown-preview-view.letter .markdown-preview-sizer::after {
+  content: var(--mp-seal-letter);
+  position: absolute;
+  right: 64px;
+  bottom: 34px;
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border-radius: 46% 54% 50% 50% / 52% 48% 54% 46%;
+  font-family: var(--mp-serif);
+  font-size: 1.7em;
+  font-weight: 700;
+  color: rgba(70, 8, 8, 0.75);
+  background: radial-gradient(circle at 38% 32%, #c4413a, #8e1d18 55%, #5e0e0b);
+  box-shadow: 0 0 0 5px rgba(142, 29, 24, 0.85), 0 0 0 7px rgba(94, 14, 11, 0.55), 0 6px 10px rgba(0, 0, 0, 0.45);
+  text-shadow: 1px 1px 0 rgba(255, 160, 150, 0.35), -1px -1px 0 rgba(40, 0, 0, 0.6);
+  rotate: -8deg;
+}
+
+/* wide page: the note uses the whole pane */
+:is(.markdown-preview-view, .markdown-source-view):is(.wide, .full-width) { --file-line-width: 100%; }
+
+@media (max-width: 640px) {
+  body:not(.mp-callout-minimal) .markdown-preview-view .callout:is([data-callout="infobox"], [data-callout="info-box"]) { float: none; width: auto; margin-left: 0; }
+  .markdown-preview-view .image-embed:has(> img:is([alt~="right"], [alt~="left"])) { float: none; margin-inline: 0; }
+  :is(.markdown-preview-view, .markdown-source-view) .image-embed:has(> img:is([alt~="right"], [alt~="left"])) { max-width: 100%; }
+  .markdown-preview-view.letter .markdown-preview-sizer { padding: 30px 22px 110px; }
+}
+@media print {
+  .markdown-preview-view.letter .markdown-preview-sizer { max-width: none; margin: 0; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body:not(.mp-callout-minimal) .callout[data-callout="wanted"] { transform: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+/* end note designs */
 
 /* ---------- Bases & embeds --------------------------------------------- */
 .markdown-rendered .internal-embed .bases-view,

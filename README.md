@@ -120,7 +120,7 @@ Install [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) to
 | Diary pages | Ink notebook (default, follows light and dark), Parchment, Plain |
 | Serif diary titles | Serif font instead of handwriting |
 | Session colour | Colour of session headers and recap callouts |
-| Labels | The words the theme draws itself: GM and player ribbons, bestiary labels, the vault and dice titles, the letter on the wax seal |
+| Labels | The words the theme draws itself: GM and player ribbons, bestiary labels, the wanted poster, the vault and dice titles, the letter on the wax seal |
 
 <a id="installing"></a>
 <img src="docs/readme/parts/head-install.png" alt="Installing" width="100%">
@@ -226,6 +226,21 @@ How it works: Atlas can't hand a field's value to CSS, so the Mirrored Realms Cr
 
 <a id="make-it-yours"></a>
 <img src="docs/readme/parts/head-extend.png" alt="Make it yours" width="100%">
+
+### Note designs
+
+Layout helpers for any vault:
+
+| Write | Get |
+| --- | --- |
+| `> [!infobox] Name` | a wiki-style box at the right of the page, with a picture on top and a two-column table of facts |
+| `> [!columns]` with callouts or paragraphs inside | the parts side by side, as many columns as fit |
+| `> [!gallery]` with pictures inside | the pictures as a grid of tiles |
+| `> [!wanted] Name` | a bounty poster nailed to a board, with a picture and a reward in bold |
+| `![[picture.png\|right]]` or `\|left` | the picture floats at that side and the text runs past it |
+| `![[picture.png\|round]]`, `\|frame`, `\|center` | a round portrait, a silver frame, or a centred picture |
+| `cssclasses: letter` | a letter on cream paper; the paragraph after a `---` is the signature, and a wax seal sits at the bottom |
+| `cssclasses: wide` | the note uses the whole pane |
 
 ### Statblock design for one note
 
